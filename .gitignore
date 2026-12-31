@@ -1,0 +1,13 @@
+# Xcode & macOS
+.DS_Store
+DerivedData/
+build/
+Payload/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.xccheckout
+*.xcscmblueprint

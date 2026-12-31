@@ -1,0 +1,400 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000010000000000000001 /* LuminaPrompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000001 /* LuminaPrompterApp.swift */; };
+		B00000010000000000000002 /* PrompterScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000002 /* PrompterScript.swift */; };
+		B00000010000000000000003 /* PrompterSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000003 /* PrompterSettings.swift */; };
+		B00000010000000000000004 /* ScriptStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000004 /* ScriptStore.swift */; };
+		B00000010000000000000005 /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000005 /* AudioSessionCoordinator.swift */; };
+		B00000010000000000000006 /* CameraRecorderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000006 /* CameraRecorderService.swift */; };
+		B00000010000000000000007 /* PiPFrameRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000007 /* PiPFrameRenderer.swift */; };
+		B00000010000000000000008 /* PiPTeleprompterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000008 /* PiPTeleprompterEngine.swift */; };
+		B00000010000000000000009 /* RemoteControlService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000009 /* RemoteControlService.swift */; };
+		B0000001000000000000000A /* SpeechFollowService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000A /* SpeechFollowService.swift */; };
+		B0000001000000000000000B /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000B /* MainTabView.swift */; };
+		B0000001000000000000000C /* CameraPrompterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000C /* CameraPrompterView.swift */; };
+		B0000001000000000000000D /* PiPLayerHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000D /* PiPLayerHostView.swift */; };
+		B0000001000000000000000E /* PrompterScrollCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000E /* PrompterScrollCanvas.swift */; };
+		B0000001000000000000000F /* QuickSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000F /* QuickSettingsSheet.swift */; };
+		B00000010000000000000010 /* TeleprompterStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000010 /* TeleprompterStageView.swift */; };
+		B00000010000000000000011 /* ScriptEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000011 /* ScriptEditorView.swift */; };
+		B00000010000000000000012 /* ScriptListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000012 /* ScriptListView.swift */; };
+		B00000010000000000000013 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000013 /* SettingsView.swift */; };
+		B00000010000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000014 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F00000010000000000000000 /* LuminaPrompter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LuminaPrompter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000010000000000000001 /* LuminaPrompterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuminaPrompterApp.swift; sourceTree = "<group>"; };
+		F00000010000000000000002 /* PrompterScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrompterScript.swift; sourceTree = "<group>"; };
+		F00000010000000000000003 /* PrompterSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrompterSettings.swift; sourceTree = "<group>"; };
+		F00000010000000000000004 /* ScriptStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptStore.swift; sourceTree = "<group>"; };
+		F00000010000000000000005 /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionCoordinator.swift; sourceTree = "<group>"; };
+		F00000010000000000000006 /* CameraRecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRecorderService.swift; sourceTree = "<group>"; };
+		F00000010000000000000007 /* PiPFrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiPFrameRenderer.swift; sourceTree = "<group>"; };
+		F00000010000000000000008 /* PiPTeleprompterEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiPTeleprompterEngine.swift; sourceTree = "<group>"; };
+		F00000010000000000000009 /* RemoteControlService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlService.swift; sourceTree = "<group>"; };
+		F0000001000000000000000A /* SpeechFollowService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechFollowService.swift; sourceTree = "<group>"; };
+		F0000001000000000000000B /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		F0000001000000000000000C /* CameraPrompterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPrompterView.swift; sourceTree = "<group>"; };
+		F0000001000000000000000D /* PiPLayerHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiPLayerHostView.swift; sourceTree = "<group>"; };
+		F0000001000000000000000E /* PrompterScrollCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrompterScrollCanvas.swift; sourceTree = "<group>"; };
+		F0000001000000000000000F /* QuickSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSettingsSheet.swift; sourceTree = "<group>"; };
+		F00000010000000000000010 /* TeleprompterStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterStageView.swift; sourceTree = "<group>"; };
+		F00000010000000000000011 /* ScriptEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptEditorView.swift; sourceTree = "<group>"; };
+		F00000010000000000000012 /* ScriptListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptListView.swift; sourceTree = "<group>"; };
+		F00000010000000000000013 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F00000010000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00000010000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000010000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				G00000010000000000000001 /* LuminaPrompter */,
+				G00000010000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G00000010000000000000001 /* LuminaPrompter */ = {
+			isa = PBXGroup;
+			children = (
+				G00000010000000000000003 /* App */,
+				G00000010000000000000004 /* Models */,
+				G00000010000000000000005 /* Stores */,
+				G00000010000000000000006 /* Services */,
+				G00000010000000000000007 /* Views */,
+				G0000001000000000000000C /* Resources */,
+			);
+			path = LuminaPrompter;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000000 /* LuminaPrompter.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000001 /* LuminaPrompterApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000002 /* PrompterScript.swift */,
+				F00000010000000000000003 /* PrompterSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000005 /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000004 /* ScriptStore.swift */,
+			);
+			path = Stores;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000006 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000005 /* AudioSessionCoordinator.swift */,
+				F00000010000000000000006 /* CameraRecorderService.swift */,
+				F00000010000000000000007 /* PiPFrameRenderer.swift */,
+				F00000010000000000000008 /* PiPTeleprompterEngine.swift */,
+				F00000010000000000000009 /* RemoteControlService.swift */,
+				F0000001000000000000000A /* SpeechFollowService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F0000001000000000000000B /* MainTabView.swift */,
+				G00000010000000000000008 /* Camera */,
+				G00000010000000000000009 /* Prompter */,
+				G0000001000000000000000A /* Scripts */,
+				G0000001000000000000000B /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000008 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				F0000001000000000000000C /* CameraPrompterView.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000009 /* Prompter */ = {
+			isa = PBXGroup;
+			children = (
+				F0000001000000000000000D /* PiPLayerHostView.swift */,
+				F0000001000000000000000E /* PrompterScrollCanvas.swift */,
+				F0000001000000000000000F /* QuickSettingsSheet.swift */,
+				F00000010000000000000010 /* TeleprompterStageView.swift */,
+			);
+			path = Prompter;
+			sourceTree = "<group>";
+		};
+		G0000001000000000000000A /* Scripts */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000011 /* ScriptEditorView.swift */,
+				F00000010000000000000012 /* ScriptListView.swift */,
+			);
+			path = Scripts;
+			sourceTree = "<group>";
+		};
+		G0000001000000000000000B /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000013 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		G0000001000000000000000C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000014 /* Assets.xcassets */,
+				F00000010000000000000015 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T00000010000000000000001 /* LuminaPrompter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000010000000000000002 /* Build configuration list for PBXNativeTarget "LuminaPrompter" */;
+			buildPhases = (
+				A00000010000000000000002 /* Sources */,
+				A00000010000000000000001 /* Frameworks */,
+				A00000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LuminaPrompter;
+			productName = LuminaPrompter;
+			productReference = F00000010000000000000000 /* LuminaPrompter.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P00000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					T00000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = C00000010000000000000001 /* Build configuration list for PBXProject "LuminaPrompter" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = G00000010000000000000000;
+			productRefGroup = G00000010000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T00000010000000000000001 /* LuminaPrompter */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000010000000000000014 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000010000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000010000000000000001 /* LuminaPrompterApp.swift in Sources */,
+				B00000010000000000000002 /* PrompterScript.swift in Sources */,
+				B00000010000000000000003 /* PrompterSettings.swift in Sources */,
+				B00000010000000000000004 /* ScriptStore.swift in Sources */,
+				B00000010000000000000005 /* AudioSessionCoordinator.swift in Sources */,
+				B00000010000000000000006 /* CameraRecorderService.swift in Sources */,
+				B00000010000000000000007 /* PiPFrameRenderer.swift in Sources */,
+				B00000010000000000000008 /* PiPTeleprompterEngine.swift in Sources */,
+				B00000010000000000000009 /* RemoteControlService.swift in Sources */,
+				B0000001000000000000000A /* SpeechFollowService.swift in Sources */,
+				B0000001000000000000000B /* MainTabView.swift in Sources */,
+				B0000001000000000000000C /* CameraPrompterView.swift in Sources */,
+				B0000001000000000000000D /* PiPLayerHostView.swift in Sources */,
+				B0000001000000000000000E /* PrompterScrollCanvas.swift in Sources */,
+				B0000001000000000000000F /* QuickSettingsSheet.swift in Sources */,
+				B00000010000000000000010 /* TeleprompterStageView.swift in Sources */,
+				B00000010000000000000011 /* ScriptEditorView.swift in Sources */,
+				B00000010000000000000012 /* ScriptListView.swift in Sources */,
+				B00000010000000000000013 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D00000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D00000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D00000010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LuminaPrompter/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luminaprompter.ios;
+				PRODUCT_NAME = LuminaPrompter;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		D00000010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LuminaPrompter/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luminaprompter.ios;
+				PRODUCT_NAME = LuminaPrompter;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000010000000000000001 /* Build configuration list for PBXProject "LuminaPrompter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D00000010000000000000001 /* Debug */,
+				D00000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000010000000000000002 /* Build configuration list for PBXNativeTarget "LuminaPrompter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D00000010000000000000003 /* Debug */,
+				D00000010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P00000010000000000000001 /* Project object */;
+}
