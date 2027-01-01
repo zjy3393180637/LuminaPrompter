@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="灵光提词器" />
+  <meta name="theme-color" content="#0e1118" />
+  <title>灵光提词器 · iPhone 画中画悬浮提词器</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hidden offscreen canvas used to render crisp PiP video frames -->
+    <canvas id="pipCanvas" width="640" height="288" style="display:none;"></canvas>
+
+    <!-- Tab 1: 文稿管理 -->
+    <section id="tab-scripts" class="tab-view active">
+      <div class="page-header">
+        <h1 class="page-title">灵光提词器</h1>
+        <div style="display:flex;gap:8px;">
+          <button id="btnImportClipboard" class="pill-btn sm" type="button">📋 剪贴板</button>
+          <button id="btnImportFile" class="pill-btn sm" type="button">📂 导入TXT</button>
+          <button id="btnNewScript" class="pill-btn primary sm" type="button">＋ 新建</button>
+          <input id="fileInput" type="file" accept=".txt,.md,text/plain" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="hero-badge">⧉</div>
+          <div>
+            <p class="hero-title" id="heroPiPTitle">iPhone 画中画悬浮提词（免安装）</p>
+            <p class="hero-sub" id="heroPiPSub">在 Safari 一键开启悬浮窗，可直接切到系统相机 / 抖音 / 剪映边看边拍</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="btnHeroLaunchPiP" class="pill-btn primary" type="button">⧉ 一键开启画中画悬浮</button>
+          <button id="btnHeroGoStage" class="pill-btn" type="button">▶ 进入提词台</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input id="searchInput" class="search-input" type="search" placeholder="搜索文稿标题或台词内容..." />
+      </div>
+
+      <div id="categoryChips" class="chip-row"></div>
+      <div id="scriptList" class="script-list"></div>
+    </section>
+
+    <!-- Tab 2: 提词与画中画悬浮舞台 -->
+    <section id="tab-prompter" class="tab-view stage-view">
+      <div id="stageCanvasWrap" class="stage-canvas-wrap">
+        <div id="stageGuideBand" class="guide-band">
+          <span class="guide-arrow">▸</span>
+          <span class="guide-arrow">◂</span>
+        </div>
+        <div id="stageTextLayer" class="stage-text-layer"></div>
+        <div class="stage-fade-top"></div>
+        <div class="stage-fade-bottom"></div>
+
+        <!-- 顶部悬浮控制栏 -->
+        <div class="stage-hud-top">
+          <div class="stage-top-row">
+            <select id="stageScriptSelect" class="script-select" aria-label="选择文稿"></select>
+            <button id="btnTogglePiP" class="pill-btn primary" type="button">⧉ 画中画</button>
+            <button id="btnOpenQuickSettings" class="icon-btn" type="button" aria-label="参数设置">⚙️</button>
+          </div>
+
+          <div id="pipActiveBanner" class="status-banner" style="display:none;">
+            <span>🟢 画中画已悬浮：可切回系统相机 / 抖音拍摄，悬浮窗内可直接暂停/播放</span>
+            <button id="btnStopPiPBanner" class="pill-btn sm danger" type="button">关闭</button>
+          </div>
+
+          <div id="voiceBanner" class="status-banner" style="display:none;">
+            <span id="voiceBannerText">🎙 语音跟随已开启，请自然朗读台词...</span>
+            <button id="btnStopVoiceBanner" class="pill-btn sm danger" type="button">停止</button>
+          </div>
+        </div>
+
+        <!-- 真实 <video> 承载画中画流：支持小窗实时预览及浏览器原生画中画兜底按钮 -->
+        <div id="pipPreviewBar" class="pip-preview-bar minimized">
+          <video id="pipVideo" playsinline webkit-playsinline muted autoplay controls></video>
+          <div class="pip-preview-caption">画中画视频源（可点播放器角标悬浮）</div>
+        </div>
+
+        <button id="btnRevealHud" class="pill-btn reveal-hud-btn" type="button">👁 显示控制栏</button>
+
+        <!-- 底部播控与快调面板 -->
+        <div class="stage-hud-bottom">
+          <div class="progress-row">
+            <span id="progressPercent">0%</span>
+            <input id="progressSlider" class="range-slider" type="range" min="0" max="1000" value="0" />
+            <span id="speedBadge">1.0x</span>
+          </div>
+
+          <div class="playback-row">
+            <button id="btnResetTop" class="ctrl-btn" type="button" title="回到顶部">⏮</button>
+            <button id="btnSkipBack" class="ctrl-btn" type="button" title="回退">-3s</button>
+            <button id="btnPlayPause" class="play-fab" type="button" title="播放/暂停">▶</button>
+            <button id="btnSkipForward" class="ctrl-btn" type="button" title="前进">+3s</button>
+            <button id="btnVoiceFollow" class="ctrl-btn" type="button" title="语音跟随">🎙</button>
+          </div>
+
+          <div class="quick-controls-row">
+            <span class="label-mini">速度</span>
+            <input id="quickSpeedSlider" class="range-slider" type="range" min="16" max="180" step="2" value="52" />
+            <button id="btnFontMinus" class="pill-btn sm" type="button">A-</button>
+            <button id="btnFontPlus" class="pill-btn sm" type="button">A+</button>
+            <button id="btnMirrorQuick" class="pill-btn sm" type="button">⇄ 镜像</button>
+            <select id="quickPiPAspect" class="select-box" aria-label="画中画比例" style="padding:5px 8px;font-size:12px;">
+              <option value="banner">16:7 窄条</option>
+              <option value="wide">16:9 横屏</option>
+              <option value="card">4:3 紧凑</option>
+              <option value="tall">3:4 竖版</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 内置镜头提词拍摄 -->
+    <section id="tab-camera" class="tab-view camera-view">
+      <video id="cameraPreview" class="camera-video mirrored" playsinline webkit-playsinline muted autoplay></video>
+
+      <div id="cameraOverlayBox" class="camera-overlay-box" style="height:34vh;">
+        <div class="camera-overlay-head">
+          <span id="camScriptTitle" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">当前文稿</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:#ccc;">透明</span>
+            <input id="camOpacitySlider" type="range" min="25" max="95" value="78" style="width:68px;accent-color:#f5b042;" />
+            <button id="btnToggleCamOverlay" class="pill-btn sm" type="button" style="padding:3px 8px;">隐藏</button>
+          </div>
+        </div>
+        <div id="camOverlayCanvas" class="camera-overlay-canvas">
+          <div id="camGuideBand" class="guide-band">
+            <span class="guide-arrow">▸</span>
+            <span class="guide-arrow">◂</span>
+          </div>
+          <div id="camTextLayer" class="stage-text-layer"></div>
+        </div>
+        <div id="camResizeHandle" class="resize-handle"><div class="resize-pill"></div></div>
+      </div>
+
+      <div class="camera-bottom-dock">
+        <div id="camRecBadge" class="rec-badge"><span class="rec-dot"></span><span id="camRecTimer">00:00</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button id="btnShowCamOverlay" class="pill-btn sm primary" type="button" style="display:none;">👁 显示提词窗</button>
+          <button id="btnCamResetTop" class="pill-btn sm" type="button">⏮ 回顶</button>
+          <button id="btnCamFlip" class="pill-btn sm" type="button">🔄 切换镜头</button>
+          <button id="btnCamOpenSettings" class="pill-btn sm" type="button">⚙️ 参数</button>
+        </div>
+        <div class="camera-shutter-row">
+          <button id="btnCamPlayScript" class="pill-btn" type="button">▶ 滚台词</button>
+          <button id="btnCamRecord" class="shutter-btn" type="button" aria-label="开始或停止录制">
+            <span class="shutter-inner"></span>
+          </button>
+          <button id="btnCamLaunchPiP" class="pill-btn" type="button">⧉ 改用画中画</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 设置与使用指南 -->
+    <section id="tab-settings" class="tab-view">
+      <div class="page-header">
+        <h1 class="page-title">设置与指南</h1>
+      </div>
+
+      <div class="settings-group">
+        <h3>画中画悬浮核心设置</h3>
+        <div class="setting-row">
+          <label for="setPiPAspect">画中画窗口比例</label>
+          <select id="setPiPAspect" class="select-box">
+            <option value="banner">16:7 窄条悬浮（推荐）</option>
+            <option value="wide">16:9 经典横屏</option>
+            <option value="card">4:3 紧凑卡片</option>
+            <option value="tall">3:4 竖版长文</option>
+          </select>
+        </div>
+        <div class="setting-col">
+          <div class="setting-col-head"><span>画中画字号倍率</span><span id="valPiPFontScale" class="setting-val">105%</span></div>
+          <input id="setPiPFontScale" class="range-slider" style="width:100%;" type="range" min="70" max="150" step="5" value="105" />
+        </div>
+        <div class="setting-row">
+          <label for="setKeepAliveAudio">后台保活音频（防 Safari 切相机冻结）</label>
+          <input id="setKeepAliveAudio" class="switch" type="checkbox" checked />
+        </div>
+        <div class="setting-row">
+          <label for="setShowMiniVideo">在提词台显示画中画预览小窗</label>
+          <input id="setShowMiniVideo" class="switch" type="checkbox" />
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>提词排版与外观</h3>
+        <div class="setting-row">
+          <label for="setTheme">演播室配色主题</label>
+          <select id="setTheme" class="select-box">
+            <option value="obsidian">暗夜演播</option>
+            <option value="oled">纯黑高对比</option>
+            <option value="amber">暖金护眼</option>
+            <option value="mint">青绿高辨识</option>
+            <option value="light">极简亮色</option>
+          </select>
+        </div>
+        <div class="setting-col">
+          <div class="setting-col-head"><span>字体大小</span><span id="valFontSize" class="setting-val">34 px</span></div>
+          <input id="setFontSize" class="range-slider" style="width:100%;" type="range" min="18" max="68" step="1" value="34" />
+        </div>
+        <div class="setting-col">
+          <div class="setting-col-head"><span>行间距</span><span id="valLineHeight" class="setting-val">1.55</span></div>
+          <input id="setLineHeight" class="range-slider" style="width:100%;" type="range" min="120" max="220" step="5" value="155" />
+        </div>
+        <div class="setting-col">
+          <div class="setting-col-head"><span>焦点参考线位置</span><span id="valGuidePos" class="setting-val">34%</span></div>
+          <input id="setGuidePos" class="range-slider" style="width:100%;" type="range" min="18" max="62" step="2" value="34" />
+        </div>
+        <div class="setting-row">
+          <label for="setShowGuide">显示阅读焦点高亮带</label>
+          <input id="setShowGuide" class="switch" type="checkbox" checked />
+        </div>
+        <div class="setting-row">
+          <label for="setCountdown">开拍前倒计时</label>
+          <select id="setCountdown" class="select-box">
+            <option value="0">关闭</option>
+            <option value="3" selected>3 秒</option>
+            <option value="5">5 秒</option>
+            <option value="10">10 秒</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="setMirrorH">水平镜像翻转（分光镜提词器）</label>
+          <input id="setMirrorH" class="switch" type="checkbox" />
+        </div>
+        <div class="setting-row">
+          <label for="setMirrorV">垂直上下翻转</label>
+          <input id="setMirrorV" class="switch" type="checkbox" />
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>iPhone Safari 最佳使用与添加到主屏幕</h3>
+        <div class="guide-step">
+          <span class="guide-step-num">1</span>
+          <div><b>必须使用 iPhone 自带 Safari 打开本页面</b>（微信内置浏览器会限制系统画中画权限）。</div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-step-num">2</span>
+          <div>点击 Safari 底部中央「分享」按钮 → 选择<b>「添加到主屏幕」</b>，桌面即生成独立图标，离线也能随时打开。</div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-step-num">3</span>
+          <div>在「提词悬浮」页点击右上角<b>「画中画」</b>按钮即可弹出悬浮窗；切回 iPhone 原生相机、抖音或剪映，把悬浮窗拖到前置镜头正下方，可双指缩放大小并轻点暂停/播放。</div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-step-num">4</span>
+          <div>外接蓝牙键盘快捷键：<b>空格</b>播停、<b>↑/↓</b>调速、<b>←/→</b>回退前进、<b>R</b>回顶、<b>P</b>切换画中画。</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <button id="btnResetSettings" class="pill-btn danger" style="width:100%;padding:12px;" type="button">恢复默认设置</button>
+      </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <nav class="tab-bar" aria-label="主导航">
+      <button class="tab-btn active" data-tab="scripts" type="button">
+        <span class="tab-ico">📄</span><span>文稿</span>
+      </button>
+      <button class="tab-btn" data-tab="prompter" type="button">
+        <span class="tab-ico">⧉</span><span>提词悬浮</span>
+      </button>
+      <button class="tab-btn" data-tab="camera" type="button">
+        <span class="tab-ico">🎥</span><span>内置拍摄</span>
+      </button>
+      <button class="tab-btn" data-tab="settings" type="button">
+        <span class="tab-ico">⚙️</span><span>设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 新建/编辑文稿弹窗 -->
+  <div id="editorModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="editorModalTitle">新建文稿</h2>
+        <button id="btnCloseEditor" class="pill-btn sm" type="button">关闭</button>
+      </div>
+      <input id="editTitle" class="search-input" type="text" placeholder="文稿标题（例如：iPhone 口播脚本）" />
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="editCategory" class="select-box">
+          <option value="短视频口播">短视频口播</option>
+          <option value="直播脚本">直播脚本</option>
+          <option value="演讲汇报">演讲汇报</option>
+          <option value="课程录制">课程录制</option>
+          <option value="通用文稿">通用文稿</option>
+        </select>
+        <button id="btnEditorPaste" class="pill-btn sm" type="button">📋 粘贴</button>
+        <button id="btnEditorFormat" class="pill-btn sm" type="button">✨ 口播分段</button>
+        <span id="editorStats" style="margin-left:auto;font-size:12px;color:#98a3b8;">0 字 · 约 0 秒</span>
+      </div>
+      <textarea id="editContent" class="editor-textarea" placeholder="在此输入或粘贴台词内容..."></textarea>
+      <div style="display:flex;gap:10px;">
+        <button id="btnSaveOnly" class="pill-btn" style="flex:1;padding:12px;" type="button">仅保存</button>
+        <button id="btnSaveAndLaunch" class="pill-btn primary" style="flex:1;padding:12px;" type="button">保存并开始悬浮提词</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 倒计时蒙层 -->
+  <div id="countdownOverlay" class="countdown-overlay">
+    <div id="countdownNum" class="countdown-num">3</div>
+    <div style="font-size:14px;color:#d6def0;">准备口播，即将开始滚动</div>
+    <button id="btnCancelCountdown" class="pill-btn" type="button">取消</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

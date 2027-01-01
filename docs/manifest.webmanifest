@@ -1,0 +1,19 @@
+{
+  "name": "灵光提词器 · iPhone 悬浮画中画提词器",
+  "short_name": "灵光提词器",
+  "description": "免安装 iOS Safari / PWA 提词器，支持画中画悬浮在系统相机与抖音之上",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#11141c",
+  "theme_color": "#11141c",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
