@@ -6,11 +6,11 @@
   const STORAGE_ACTIVE_KEY = 'lumina_pwa_active_id_v1';
 
   const THEMES = {
-    obsidian: { bg: '#141720', text: '#ffffff', accent: '#f5b042' },
-    oled:     { bg: '#000000', text: '#fffaf0', accent: '#52c2ff' },
-    amber:    { bg: '#17120d', text: '#ffd97a', accent: '#ff9e38' },
-    mint:     { bg: '#0d1a17', text: '#8ffac7', accent: '#38eb9e' },
-    light:    { bg: '#f5f6f8', text: '#171a21', accent: '#2673f2' }
+    jade:     { bg: '#e7f1f0', text: '#112a27', accent: '#16796f' },
+    jadeDark: { bg: '#0d2624', text: '#f0f9f8', accent: '#48c4b7' },
+    obsidian: { bg: '#141720', text: '#ffffff', accent: '#48c4b7' },
+    oled:     { bg: '#000000', text: '#f4f9f8', accent: '#48c4b7' },
+    light:    { bg: '#ffffff', text: '#112a27', accent: '#16796f' }
   };
 
   const PIP_PRESETS = {
@@ -27,8 +27,8 @@
     fontSize: 34,
     lineHeight: 1.55,
     horizontalPadding: 22,
-    theme: 'obsidian',
-    backgroundOpacity: 0.78,
+    theme: 'jade',
+    backgroundOpacity: 0.84,
     showReadingGuide: true,
     readingGuidePosition: 0.34,
     countdownSeconds: 3,
@@ -187,8 +187,17 @@
   function loadSettings() {
     try {
       const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
-      if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      if (raw) {
+        const merged = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+        if (!THEMES[merged.theme] || !localStorage.getItem('jinyan_theme_v4')) {
+          merged.theme = 'jade';
+          localStorage.setItem('jinyan_theme_v4', '1');
+          localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(merged));
+        }
+        return merged;
+      }
     } catch (_) {}
+    localStorage.setItem('jinyan_theme_v4', '1');
     return { ...DEFAULT_SETTINGS };
   }
 
@@ -305,7 +314,7 @@
 
     list.innerHTML = '';
     if (filtered.length === 0) {
-      list.innerHTML = '<div style="text-align:center;padding:42px 16px;color:#98a3b8;">暂无匹配的文稿，点击右上角「新建」或「导入TXT」添加脚本。</div>';
+      list.innerHTML = '<div style="text-align:center;padding:42px 16px;color:#52726e;">暂无匹配的文稿，点击右上角「新建」或「TXT」添加脚本。</div>';
     } else {
       filtered.forEach((script) => {
         const stats = countSpokenStats(script.content);
@@ -459,10 +468,14 @@
     const text = script?.content?.trim()
       ? script.content
       : '当前文稿为空，请返回「文稿」页编辑或导入台词。';
-    const theme = THEMES[settings.theme] || THEMES.obsidian;
+    const theme = THEMES[settings.theme] || THEMES.jade;
 
     // Stage styles
     stageCanvasWrap.style.background = theme.bg;
+    const fadeTop = stageCanvasWrap.querySelector('.stage-fade-top');
+    const fadeBot = stageCanvasWrap.querySelector('.stage-fade-bottom');
+    if (fadeTop) fadeTop.style.background = `linear-gradient(to bottom, ${hexToRgba(theme.bg, 0.94)}, ${hexToRgba(theme.bg, 0)})`;
+    if (fadeBot) fadeBot.style.background = `linear-gradient(to top, ${hexToRgba(theme.bg, 0.94)}, ${hexToRgba(theme.bg, 0)})`;
     stageTextLayer.textContent = text;
     stageTextLayer.style.color = theme.text;
     stageTextLayer.style.fontSize = `${settings.fontSize}px`;
@@ -600,7 +613,7 @@
 
     const w = pipCanvas.width;
     const h = pipCanvas.height;
-    const theme = THEMES[settings.theme] || THEMES.obsidian;
+    const theme = THEMES[settings.theme] || THEMES.jade;
     const { fontPx, lineStep, padX } = ensurePiPLayout(w, h);
     const guideY = h * Math.min(Math.max(settings.readingGuidePosition, 0.2), 0.6);
     const scrollPx = Math.min(Math.max(progress, 0), 1) * pipMaxScroll;
@@ -712,9 +725,9 @@
       pipCtx.fillText(String(countdownRemaining), w / 2, h / 2 + 2);
       pipCtx.textAlign = 'left';
     } else if (isVoiceListening) {
-      drawPiPBadge('语音跟随中', '#1fa866', w);
+      drawPiPBadge('语音跟随中', '#16796f', w);
     } else if (!isPlaying) {
-      drawPiPBadge(`已暂停 · ${(settings.scrollSpeed / 52).toFixed(1)}x`, 'rgba(0,0,0,0.68)', w);
+      drawPiPBadge(`已暂停 · ${(settings.scrollSpeed / 52).toFixed(1)}x`, 'rgba(17,42,39,0.78)', w);
     }
   }
 

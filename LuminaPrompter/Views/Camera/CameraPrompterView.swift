@@ -248,7 +248,7 @@ struct CameraPrompterView: View {
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                             .background(Color.accentColor, in: Capsule())
-                            .foregroundStyle(.black)
+                            .foregroundStyle(.white)
                     }
                 }
 

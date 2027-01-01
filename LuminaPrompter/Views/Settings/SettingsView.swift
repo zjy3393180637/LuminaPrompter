@@ -124,7 +124,7 @@ struct SettingsView: View {
         HStack(alignment: .top, spacing: 12) {
             Text(step)
                 .font(.caption.bold())
-                .foregroundStyle(.black)
+                .foregroundStyle(.white)
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(Color.accentColor))
 

@@ -16,7 +16,7 @@ struct LuminaPrompterApp: App {
                 .environmentObject(pipEngine)
                 .environmentObject(speechService)
                 .environmentObject(remoteService)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
         .onChange(of: scenePhase) { newPhase in
             switch newPhase {

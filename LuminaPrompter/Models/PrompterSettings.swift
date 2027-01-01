@@ -2,41 +2,41 @@ import SwiftUI
 import UIKit
 
 enum PrompterTheme: String, Codable, CaseIterable, Identifiable {
+    case jadePorcelain = "谨言青瓷"
+    case jadeStudio = "深玉演播"
     case obsidian = "暗夜演播"
     case pureOLED = "纯黑高对比"
-    case amberGlow = "暖金护眼"
-    case mintFocus = "青绿高辨识"
-    case crispLight = "极简亮色"
+    case crispLight = "极简纯白"
 
     var id: String { rawValue }
 
     var backgroundUIColor: UIColor {
         switch self {
-        case .obsidian:  return UIColor(red: 0.08, green: 0.09, blue: 0.12, alpha: 1.0)
-        case .pureOLED:  return UIColor.black
-        case .amberGlow: return UIColor(red: 0.09, green: 0.07, blue: 0.05, alpha: 1.0)
-        case .mintFocus: return UIColor(red: 0.05, green: 0.10, blue: 0.09, alpha: 1.0)
-        case .crispLight: return UIColor(red: 0.96, green: 0.96, blue: 0.97, alpha: 1.0)
+        case .jadePorcelain: return UIColor(red: 0.906, green: 0.945, blue: 0.941, alpha: 1.0) // #E7F1F0
+        case .jadeStudio:    return UIColor(red: 0.051, green: 0.149, blue: 0.141, alpha: 1.0) // #0D2624
+        case .obsidian:      return UIColor(red: 0.08, green: 0.09, blue: 0.12, alpha: 1.0)
+        case .pureOLED:      return UIColor.black
+        case .crispLight:    return UIColor.white
         }
     }
 
     var textUIColor: UIColor {
         switch self {
-        case .obsidian:   return UIColor.white
-        case .pureOLED:   return UIColor(red: 1.0, green: 0.98, blue: 0.92, alpha: 1.0)
-        case .amberGlow:  return UIColor(red: 1.0, green: 0.85, blue: 0.48, alpha: 1.0)
-        case .mintFocus:  return UIColor(red: 0.56, green: 0.98, blue: 0.78, alpha: 1.0)
-        case .crispLight: return UIColor(red: 0.09, green: 0.10, blue: 0.13, alpha: 1.0)
+        case .jadePorcelain: return UIColor(red: 0.067, green: 0.165, blue: 0.153, alpha: 1.0) // #112A27
+        case .jadeStudio:    return UIColor(red: 0.941, green: 0.976, blue: 0.973, alpha: 1.0) // #F0F9F8
+        case .obsidian:      return UIColor.white
+        case .pureOLED:      return UIColor(red: 0.957, green: 0.976, blue: 0.973, alpha: 1.0)
+        case .crispLight:    return UIColor(red: 0.067, green: 0.165, blue: 0.153, alpha: 1.0)
         }
     }
 
     var accentUIColor: UIColor {
         switch self {
-        case .obsidian:   return UIColor(red: 0.96, green: 0.69, blue: 0.26, alpha: 1.0)
-        case .pureOLED:   return UIColor(red: 0.32, green: 0.76, blue: 1.0, alpha: 1.0)
-        case .amberGlow:  return UIColor(red: 1.0, green: 0.62, blue: 0.22, alpha: 1.0)
-        case .mintFocus:  return UIColor(red: 0.22, green: 0.92, blue: 0.62, alpha: 1.0)
-        case .crispLight: return UIColor(red: 0.15, green: 0.45, blue: 0.95, alpha: 1.0)
+        case .jadePorcelain: return UIColor(red: 0.086, green: 0.475, blue: 0.435, alpha: 1.0) // #16796F
+        case .jadeStudio:    return UIColor(red: 0.282, green: 0.769, blue: 0.718, alpha: 1.0) // #48C4B7
+        case .obsidian:      return UIColor(red: 0.282, green: 0.769, blue: 0.718, alpha: 1.0)
+        case .pureOLED:      return UIColor(red: 0.282, green: 0.769, blue: 0.718, alpha: 1.0)
+        case .crispLight:    return UIColor(red: 0.086, green: 0.475, blue: 0.435, alpha: 1.0) // #16796F
         }
     }
 
@@ -118,7 +118,7 @@ struct PrompterSettings: Codable, Equatable {
     /// 左右边距
     var horizontalPadding: Double = 24
     /// 配色主题
-    var theme: PrompterTheme = .obsidian
+    var theme: PrompterTheme = .jadePorcelain
     /// 提词窗背景不透明度（用于内置拍摄悬浮窗和全屏预览）
     var backgroundOpacity: Double = 0.80
     /// 水平镜像（适配分光镜提词器）

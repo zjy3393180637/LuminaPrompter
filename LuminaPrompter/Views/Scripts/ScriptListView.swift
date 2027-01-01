@@ -216,7 +216,7 @@ struct ScriptListView: View {
                     Capsule()
                         .fill(isSelected ? Color.accentColor : Color(uiColor: .secondarySystemBackground))
                 )
-                .foregroundStyle(isSelected ? Color.black : Color.primary)
+                .foregroundStyle(isSelected ? Color.white : Color.primary)
         }
         .buttonStyle(.plain)
     }

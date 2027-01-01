@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="谨言提词器" />
-  <meta name="theme-color" content="#0e1118" />
+  <meta name="theme-color" content="#f4f9f8" />
   <title>谨言提词器 · iPhone 画中画悬浮提词器</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="icon" type="image/png" href="./icon.png" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -131,8 +131,8 @@
         <div class="camera-overlay-head">
           <span id="camScriptTitle" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">当前文稿</span>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span style="font-size:11px;color:#ccc;">透明</span>
-            <input id="camOpacitySlider" type="range" min="25" max="95" value="78" style="width:68px;accent-color:#f5b042;" />
+            <span style="font-size:11px;color:#e7f1f0;">透明</span>
+            <input id="camOpacitySlider" type="range" min="25" max="95" value="78" style="width:68px;accent-color:#e7f1f0;" />
             <button id="btnToggleCamOverlay" class="pill-btn sm" type="button" style="padding:3px 8px;">隐藏</button>
           </div>
         </div>
@@ -200,11 +200,11 @@
         <div class="setting-row">
           <label for="setTheme">演播室配色主题</label>
           <select id="setTheme" class="select-box">
+            <option value="jade">谨言青瓷（推荐）</option>
+            <option value="jadeDark">深玉演播</option>
             <option value="obsidian">暗夜演播</option>
             <option value="oled">纯黑高对比</option>
-            <option value="amber">暖金护眼</option>
-            <option value="mint">青绿高辨识</option>
-            <option value="light">极简亮色</option>
+            <option value="light">极简纯白</option>
           </select>
         </div>
         <div class="setting-col">
@@ -302,7 +302,7 @@
         </select>
         <button id="btnEditorPaste" class="pill-btn sm" type="button">📋 粘贴</button>
         <button id="btnEditorFormat" class="pill-btn sm" type="button">✨ 口播分段</button>
-        <span id="editorStats" style="margin-left:auto;font-size:12px;color:#98a3b8;">0 字 · 约 0 秒</span>
+        <span id="editorStats" style="margin-left:auto;font-size:12px;color:#52726e;">0 字 · 约 0 秒</span>
       </div>
       <textarea id="editContent" class="editor-textarea" placeholder="在此输入或粘贴台词内容..."></textarea>
       <div style="display:flex;gap:10px;">
@@ -321,6 +321,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

@@ -159,7 +159,7 @@ struct TeleprompterStageView: View {
                 .background(
                     Capsule().fill(pipEngine.isPiPActive ? Color.green : Color.accentColor)
                 )
-                .foregroundStyle(.black)
+                .foregroundStyle(.white)
             }
 
             Button {
@@ -309,7 +309,7 @@ struct TeleprompterStageView: View {
                 } label: {
                     Image(systemName: (pipEngine.isPlaying || pipEngine.countdownRemaining > 0) ? "pause.fill" : "play.fill")
                         .font(.title2.bold())
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.white)
                         .frame(width: 58, height: 58)
                         .background(Circle().fill(Color.accentColor))
                 }
@@ -368,7 +368,7 @@ struct TeleprompterStageView: View {
                                     .font(.caption.bold())
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 6)
-                                    .background(Color.white.opacity(0.1), in: Capsule())
+                                    .background(Color.primary.opacity(0.08), in: Capsule())
                             }
                             Text("\(Int(scriptStore.settings.fontSize))")
                                 .font(.caption2.monospacedDigit())
@@ -380,7 +380,7 @@ struct TeleprompterStageView: View {
                                     .font(.caption.bold())
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 6)
-                                    .background(Color.white.opacity(0.1), in: Capsule())
+                                    .background(Color.primary.opacity(0.08), in: Capsule())
                             }
                         }
 
@@ -395,10 +395,10 @@ struct TeleprompterStageView: View {
                                     Capsule().fill(
                                         scriptStore.settings.isMirroredHorizontally
                                         ? Color.accentColor
-                                        : Color.white.opacity(0.1)
+                                        : Color.primary.opacity(0.08)
                                     )
                                 )
-                                .foregroundStyle(scriptStore.settings.isMirroredHorizontally ? .black : .primary)
+                                .foregroundStyle(scriptStore.settings.isMirroredHorizontally ? .white : .primary)
                         }
 
                         Spacer()
@@ -421,7 +421,7 @@ struct TeleprompterStageView: View {
                                 .font(.caption.weight(.medium))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
-                                .background(Color.white.opacity(0.1), in: Capsule())
+                                .background(Color.primary.opacity(0.08), in: Capsule())
                         }
                     }
                     .foregroundStyle(.primary)

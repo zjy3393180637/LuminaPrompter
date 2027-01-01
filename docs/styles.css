@@ -1,14 +1,17 @@
 :root {
-  --bg: #0e1118;
-  --surface: #171c28;
-  --surface-2: #1f2636;
-  --border: rgba(255, 255, 255, 0.09);
-  --text: #f5f7fc;
-  --muted: #98a3b8;
-  --accent: #f5b042;
-  --accent-deep: #e48924;
-  --green: #32d583;
-  --red: #ff4d4f;
+  --bg: #f4f9f8;
+  --surface: #ffffff;
+  --surface-tint: #e7f1f0;
+  --border: #c5dfdc;
+  --border-strong: #7eb5af;
+  --text: #112a27;
+  --muted: #52726e;
+  --accent: #16796f;
+  --accent-deep: #105e56;
+  --accent-soft: rgba(22, 121, 111, 0.12);
+  --green: #16796f;
+  --red: #d9383a;
+  --shadow: 0 4px 16px rgba(22, 121, 111, 0.07);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tab-h: 64px;
@@ -86,6 +89,7 @@ button, input, select, textarea {
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.3px;
+  color: var(--text);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -98,9 +102,9 @@ button, input, select, textarea {
 }
 
 .icon-btn, .pill-btn {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--accent);
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
@@ -120,21 +124,22 @@ button, input, select, textarea {
 }
 
 .pill-btn.primary {
-  background: linear-gradient(135deg, #fabc48, #eb8624);
-  color: #11141c;
-  border-color: transparent;
+  background: linear-gradient(135deg, #1a887d, #16796f);
+  color: #ffffff;
+  border-color: #16796f;
+  box-shadow: 0 4px 12px rgba(22, 121, 111, 0.22);
 }
 
 .pill-btn.success {
-  background: var(--green);
-  color: #08180f;
-  border-color: transparent;
+  background: #0f5c54;
+  color: #ffffff;
+  border-color: #0f5c54;
 }
 
 .pill-btn.danger {
-  background: rgba(255, 77, 79, 0.16);
-  color: #ff8587;
-  border-color: rgba(255, 77, 79, 0.35);
+  background: #fdecec;
+  color: var(--red);
+  border-color: #f2b8b9;
 }
 
 .pill-btn.sm {
@@ -144,26 +149,27 @@ button, input, select, textarea {
 
 /* Hero Banner */
 .hero-card {
-  background: linear-gradient(160deg, rgba(31, 38, 54, 0.96), rgba(20, 25, 37, 0.98));
-  border: 1px solid rgba(245, 176, 66, 0.28);
+  background: linear-gradient(155deg, #ffffff 0%, #e7f1f0 100%);
+  border: 1.5px solid var(--border-strong);
   border-radius: 20px;
   padding: 16px;
   margin-bottom: 18px;
+  box-shadow: var(--shadow);
 }
 
 .hero-top {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .hero-badge {
   width: 44px;
   height: 44px;
   border-radius: 13px;
-  background: rgba(245, 176, 66, 0.16);
-  color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,6 +180,7 @@ button, input, select, textarea {
 .hero-title {
   font-size: 16px;
   font-weight: 700;
+  color: var(--text);
   margin: 0 0 3px;
 }
 
@@ -208,11 +215,17 @@ button, input, select, textarea {
   border-radius: 14px;
   padding: 11px 14px;
   font-size: 14px;
+  color: var(--text);
   outline: none;
+}
+
+.search-input::placeholder {
+  color: #7c9b97;
 }
 
 .search-input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(22, 121, 111, 0.12);
 }
 
 .chip-row {
@@ -247,8 +260,8 @@ button, input, select, textarea {
 
 .chip.active {
   background: var(--accent);
-  color: #11141c;
-  border-color: transparent;
+  color: #ffffff;
+  border-color: var(--accent);
 }
 
 /* Script Cards */
@@ -263,10 +276,13 @@ button, input, select, textarea {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 14px;
+  box-shadow: var(--shadow);
 }
 
 .script-card.selected {
-  border-color: rgba(245, 176, 66, 0.55);
+  background: linear-gradient(180deg, #ffffff 0%, #f2f8f7 100%);
+  border-color: var(--accent);
+  border-width: 1.5px;
 }
 
 .script-card-head {
@@ -280,19 +296,20 @@ button, input, select, textarea {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
+  color: var(--text);
   line-height: 1.35;
 }
 
 .script-meta {
   font-size: 12px;
   color: var(--muted);
-  margin: 4px 0 8px;
+  margin: 5px 0 8px;
 }
 
 .script-snippet {
   font-size: 13px;
-  color: #b7c2d6;
-  line-height: 1.5;
+  color: #36524e;
+  line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -317,7 +334,7 @@ button, input, select, textarea {
   height: 100%;
   touch-action: none;
   overflow: hidden;
-  background: #141720;
+  background: #e7f1f0;
 }
 
 .stage-text-layer {
@@ -338,9 +355,9 @@ button, input, select, textarea {
   left: 0;
   right: 0;
   pointer-events: none;
-  border-top: 1px solid rgba(245, 176, 66, 0.45);
-  border-bottom: 1px solid rgba(245, 176, 66, 0.45);
-  background: rgba(245, 176, 66, 0.13);
+  border-top: 1.5px solid rgba(22, 121, 111, 0.45);
+  border-bottom: 1.5px solid rgba(22, 121, 111, 0.45);
+  background: rgba(22, 121, 111, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -363,12 +380,12 @@ button, input, select, textarea {
 
 .stage-fade-top {
   top: 0;
-  background: linear-gradient(to bottom, rgba(14, 17, 24, 0.92), rgba(14, 17, 24, 0));
+  background: linear-gradient(to bottom, rgba(231, 241, 240, 0.94), rgba(231, 241, 240, 0));
 }
 
 .stage-fade-bottom {
   bottom: 0;
-  background: linear-gradient(to top, rgba(14, 17, 24, 0.92), rgba(14, 17, 24, 0));
+  background: linear-gradient(to top, rgba(231, 241, 240, 0.94), rgba(231, 241, 240, 0));
 }
 
 .stage-hud-top {
@@ -392,10 +409,11 @@ button, input, select, textarea {
   flex: 1;
   min-width: 0;
   appearance: none;
-  background: rgba(20, 25, 37, 0.82);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 9px 14px;
   font-size: 13px;
@@ -405,10 +423,11 @@ button, input, select, textarea {
 }
 
 .status-banner {
-  background: rgba(20, 25, 37, 0.86);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(50, 213, 131, 0.35);
+  border: 1px solid var(--accent);
   border-radius: 14px;
   padding: 9px 12px;
   font-size: 12px;
@@ -417,25 +436,26 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  box-shadow: var(--shadow);
 }
 
 .status-banner.warn {
-  border-color: rgba(245, 176, 66, 0.45);
-  color: #ffd58a;
+  border-color: #d9822b;
+  color: #7c4308;
 }
 
-/* Mini PiP Video Host (visible small preview or docked strip for 100% Safari PiP compatibility) */
+/* Mini PiP Video Host */
 .pip-preview-bar {
   position: absolute;
   right: 12px;
   top: calc(var(--safe-top) + 60px);
   z-index: 18;
-  width: 152px;
+  width: 156px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(245, 176, 66, 0.5);
-  background: #000;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  border: 1.5px solid var(--accent);
+  background: #e7f1f0;
+  box-shadow: 0 8px 24px rgba(17, 42, 39, 0.18);
 }
 
 .pip-preview-bar.minimized {
@@ -450,15 +470,15 @@ button, input, select, textarea {
   display: block;
   width: 100%;
   height: auto;
-  background: #000;
+  background: #e7f1f0;
 }
 
 .pip-preview-caption {
   font-size: 10px;
   text-align: center;
   padding: 3px 6px;
-  color: var(--accent);
-  background: rgba(14, 17, 24, 0.9);
+  color: #ffffff;
+  background: var(--accent);
 }
 
 /* Stage Bottom Control Dock */
@@ -468,15 +488,17 @@ button, input, select, textarea {
   right: 12px;
   bottom: calc(var(--tab-h) + var(--safe-bottom) + 10px);
   z-index: 20;
-  background: rgba(21, 26, 38, 0.88);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 22px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 10px 28px rgba(22, 121, 111, 0.14);
 }
 
 .progress-row {
@@ -505,26 +527,26 @@ button, input, select, textarea {
   height: 56px;
   border-radius: 50%;
   border: none;
-  background: linear-gradient(135deg, #fabc48, #eb8624);
-  color: #11141c;
+  background: linear-gradient(135deg, #1b8c80, #16796f);
+  color: #ffffff;
   font-size: 22px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(245, 176, 66, 0.35);
+  box-shadow: 0 8px 20px rgba(22, 121, 111, 0.34);
 }
 
 .ctrl-btn {
-  border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--surface-tint);
+  color: var(--accent);
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -532,8 +554,9 @@ button, input, select, textarea {
 }
 
 .ctrl-btn.active {
-  background: var(--green);
-  color: #061b10;
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
 }
 
 .quick-controls-row {
@@ -571,7 +594,7 @@ button, input, select, textarea {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(8, 10, 15, 0.65);
+  background: rgba(17, 42, 39, 0.72);
   display: none;
   flex-direction: column;
   align-items: center;
@@ -586,7 +609,7 @@ button, input, select, textarea {
 .countdown-num {
   font-size: 92px;
   font-weight: 800;
-  color: var(--accent);
+  color: #e7f1f0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -597,7 +620,7 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #000;
+  background: #0d1f1d;
 }
 
 .camera-video.mirrored {
@@ -612,7 +635,7 @@ button, input, select, textarea {
   z-index: 15;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(126, 181, 175, 0.7);
   display: flex;
   flex-direction: column;
 }
@@ -623,7 +646,8 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  background: rgba(0, 0, 0, 0.52);
+  background: rgba(22, 121, 111, 0.88);
+  color: #ffffff;
   font-size: 12px;
 }
 
@@ -637,7 +661,7 @@ button, input, select, textarea {
 
 .resize-handle {
   height: 20px;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(22, 121, 111, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -649,7 +673,7 @@ button, input, select, textarea {
   width: 44px;
   height: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.75);
 }
 
 .camera-bottom-dock {
@@ -659,7 +683,7 @@ button, input, select, textarea {
   bottom: calc(var(--tab-h) + var(--safe-bottom));
   z-index: 16;
   padding: 14px 18px 16px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  background: linear-gradient(to top, rgba(13, 31, 29, 0.86), rgba(13, 31, 29, 0));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -667,7 +691,8 @@ button, input, select, textarea {
 
 .rec-badge {
   align-self: center;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(17, 42, 39, 0.82);
+  color: #ffffff;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 12px;
@@ -699,7 +724,7 @@ button, input, select, textarea {
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  border: 4px solid #fff;
+  border: 4px solid #ffffff;
   background: transparent;
   padding: 5px;
   cursor: pointer;
@@ -728,6 +753,7 @@ button, input, select, textarea {
   border-radius: 18px;
   padding: 14px 16px;
   margin-bottom: 14px;
+  box-shadow: var(--shadow);
 }
 
 .settings-group h3 {
@@ -741,8 +767,8 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px 0;
+  border-bottom: 1px solid #e7f1f0;
 }
 
 .setting-row:last-child {
@@ -751,11 +777,12 @@ button, input, select, textarea {
 
 .setting-row label {
   font-size: 14px;
+  color: var(--text);
 }
 
 .setting-col {
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 9px 0;
+  border-bottom: 1px solid #e7f1f0;
 }
 
 .setting-col:last-child {
@@ -766,20 +793,24 @@ button, input, select, textarea {
   display: flex;
   justify-content: space-between;
   font-size: 14px;
+  color: var(--text);
   margin-bottom: 6px;
 }
 
 .setting-val {
-  color: var(--muted);
+  color: var(--accent);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .select-box {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: var(--surface-tint);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 7px 10px;
   font-size: 13px;
+  font-weight: 600;
 }
 
 .switch {
@@ -794,7 +825,7 @@ button, input, select, textarea {
   margin-bottom: 10px;
   font-size: 13px;
   line-height: 1.55;
-  color: #c2ccde;
+  color: #36524e;
 }
 
 .guide-step:last-child {
@@ -806,7 +837,7 @@ button, input, select, textarea {
   height: 22px;
   border-radius: 50%;
   background: var(--accent);
-  color: #11141c;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 800;
   display: flex;
@@ -825,7 +856,7 @@ button, input, select, textarea {
   z-index: 40;
   height: calc(var(--tab-h) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: rgba(16, 20, 29, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
@@ -836,7 +867,7 @@ button, input, select, textarea {
 .tab-btn {
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: #6c8a86;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -861,7 +892,7 @@ button, input, select, textarea {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(17, 42, 39, 0.48);
   display: none;
   align-items: flex-end;
   justify-content: center;
@@ -876,8 +907,9 @@ button, input, select, textarea {
   max-width: 600px;
   max-height: 90dvh;
   background: var(--surface);
+  color: var(--text);
   border-radius: 22px 22px 0 0;
-  border-top: 1px solid var(--border);
+  border-top: 1.5px solid var(--border-strong);
   padding: 16px 16px calc(var(--safe-bottom) + 16px);
   display: flex;
   flex-direction: column;
@@ -894,12 +926,14 @@ button, input, select, textarea {
 .modal-head h2 {
   margin: 0;
   font-size: 18px;
+  color: var(--text);
 }
 
 .editor-textarea {
   width: 100%;
   min-height: 220px;
   background: var(--bg);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px;
@@ -920,10 +954,10 @@ button, input, select, textarea {
   left: 50%;
   transform: translateX(-50%) translateY(-16px);
   z-index: 90;
-  background: rgba(20, 26, 38, 0.96);
-  border: 1px solid rgba(245, 176, 66, 0.5);
-  color: #fff;
-  padding: 10px 16px;
+  background: var(--accent);
+  border: 1px solid var(--accent-deep);
+  color: #ffffff;
+  padding: 10px 18px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -932,6 +966,7 @@ button, input, select, textarea {
   transition: opacity 0.2s ease, transform 0.2s ease;
   max-width: 90vw;
   text-align: center;
+  box-shadow: 0 8px 20px rgba(22, 121, 111, 0.28);
 }
 
 .toast.show {
