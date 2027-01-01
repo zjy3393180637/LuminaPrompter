@@ -165,13 +165,13 @@ final class SpeechFollowService: ObservableObject {
 
         let speechAuthorized = await requestSpeechAuthorization()
         guard speechAuthorized else {
-            errorMessage = "未获得语音识别权限，请在 iPhone「设置 > 灵光提词器」开启语音识别。"
+            errorMessage = "未获得语音识别权限，请在 iPhone「设置 > 谨言提词器」开启语音识别。"
             return
         }
 
         let micAuthorized = await requestMicrophoneAuthorization()
         guard micAuthorized else {
-            errorMessage = "未获得麦克风权限，请在 iPhone「设置 > 灵光提词器」允许访问麦克风。"
+            errorMessage = "未获得麦克风权限，请在 iPhone「设置 > 谨言提词器」允许访问麦克风。"
             return
         }
 

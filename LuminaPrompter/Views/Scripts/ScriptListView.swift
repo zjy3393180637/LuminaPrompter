@@ -51,7 +51,7 @@ struct ScriptListView: View {
                 .padding(.vertical, 12)
             }
             .background(Color(uiColor: .systemBackground))
-            .navigationTitle("灵光提词器")
+            .navigationTitle("谨言提词器")
             .searchable(text: $searchText, prompt: "搜索标题或台词内容")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

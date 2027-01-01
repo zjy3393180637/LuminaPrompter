@@ -53,7 +53,7 @@
         '',
         '很多人在用 iPhone 拍口播视频时，最头疼的就是忘词、卡壳，或者低头看稿子导致眼神飘忽，看起来不够自然。',
         '',
-        '现在用灵光提词器开启画中画悬浮模式，直接切回 iPhone 原生相机、抖音或者剪映开拍，把悬浮提词窗拖到前置镜头正下方。',
+        '现在用谨言提词器开启画中画悬浮模式，直接切回 iPhone 原生相机、抖音或者剪映开拍，把悬浮提词窗拖到前置镜头正下方。',
         '',
         '这样你一边自然看着镜头，一边顺着高亮参考线朗读，不仅一条过不 NG，还能随时轻点悬浮窗暂停和继续。',
         '',
@@ -528,7 +528,7 @@
     const script = getActiveScript();
     const text = script?.content?.trim()
       ? script.content
-      : '请在灵光提词器中选择或新建文稿。';
+      : '请在谨言提词器中选择或新建文稿。';
     const fontPx = Math.min(64, Math.max(20, Math.round(settings.fontSize * settings.pipFontScale * 0.92)));
     const lineStep = Math.round(fontPx * settings.lineHeight);
     const padX = Math.min(Math.round(width * 0.12), Math.max(18, Math.round(settings.horizontalPadding * 1.05)));

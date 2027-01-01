@@ -131,7 +131,7 @@ final class CameraRecorderService: NSObject, ObservableObject {
         let cameraGranted = await requestCameraPermission()
         guard cameraGranted else {
             permissionDenied = true
-            errorMessage = "未获得摄像头权限，请在 iPhone「设置 > 灵光提词器」允许访问相机。"
+            errorMessage = "未获得摄像头权限，请在 iPhone「设置 > 谨言提词器」允许访问相机。"
             return
         }
         permissionDenied = false

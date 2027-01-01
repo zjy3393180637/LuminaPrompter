@@ -85,7 +85,7 @@ struct SettingsView: View {
                     )
                     tutorialRow(
                         step: "2",
-                        title: "启动灵光画中画悬浮窗",
+                        title: "启动谨言画中画悬浮窗",
                         detail: "在「提词悬浮」页点击右上角「开启画中画」，或开启自动画中画后直接上滑回桌面。"
                     )
                     tutorialRow(

@@ -75,7 +75,7 @@ final class PiPFrameRenderer {
         cachedLayoutKey = key
 
         let displayText = config.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? "请在灵光提词器中选择或新建文稿后开启画中画悬浮提词。"
+            ? "请在谨言提词器中选择或新建文稿后开启画中画悬浮提词。"
             : config.text
 
         totalTextLength = (displayText as NSString).length

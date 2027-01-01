@@ -1,4 +1,4 @@
-# 灵光提词器（LuminaPrompter）— iOS 原生悬浮画中画提词器
+# 谨言提词器（LuminaPrompter）— iOS 原生悬浮画中画提词器
 
 一款专为 iPhone 打造的原生 SwiftUI + AVKit 提词器应用（支持 **iOS 16.0+**），采用系统级 `AVPictureInPictureController` + `AVSampleBufferDisplayLayer` 架构，支持将滚动台词以**画中画悬浮窗**形式固定在 iPhone 系统相机、抖音、小红书、剪映、微信视频号等任意 App 之上，同时内置摄像头提词录制、实时语音智能跟随和蓝牙遥控能力。
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumina-prompter-pwa-v1';
+const CACHE_NAME = 'lumina-prompter-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
