@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="icon" type="image/png" href="./icon.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -22,9 +22,9 @@
     <section id="tab-scripts" class="tab-view active">
       <div class="page-header">
         <h1 class="page-title">谨言提词器</h1>
-        <div style="display:flex;gap:8px;">
-          <button id="btnImportClipboard" class="pill-btn sm" type="button">📋 剪贴板</button>
-          <button id="btnImportFile" class="pill-btn sm" type="button">📂 导入TXT</button>
+        <div class="header-actions">
+          <button id="btnImportClipboard" class="pill-btn sm" type="button">📋 粘贴</button>
+          <button id="btnImportFile" class="pill-btn sm" type="button">📂 TXT</button>
           <button id="btnNewScript" class="pill-btn primary sm" type="button">＋ 新建</button>
           <input id="fileInput" type="file" accept=".txt,.md,text/plain" style="display:none;" />
         </div>
@@ -321,6 +321,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

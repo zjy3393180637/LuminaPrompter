@@ -161,7 +161,19 @@
       const raw = localStorage.getItem(STORAGE_SCRIPTS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          let migrated = false;
+          parsed.forEach((item) => {
+            if (item && item.id === 'sample-1' && typeof item.content === 'string' && item.content.includes('灵光提词器')) {
+              item.content = item.content.replace(/灵光提词器/g, '谨言提词器');
+              migrated = true;
+            }
+          });
+          if (migrated) {
+            localStorage.setItem(STORAGE_SCRIPTS_KEY, JSON.stringify(parsed));
+          }
+          return parsed;
+        }
       }
     } catch (_) {}
     localStorage.setItem(STORAGE_SCRIPTS_KEY, JSON.stringify(SAMPLE_SCRIPTS));

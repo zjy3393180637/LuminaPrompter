@@ -56,6 +56,11 @@ button, input, select, textarea {
 }
 
 .tab-view.active {
+  display: block;
+}
+
+.tab-view.stage-view.active,
+.tab-view.camera-view.active {
   display: flex;
   flex-direction: column;
 }
@@ -72,15 +77,24 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .page-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .icon-btn, .pill-btn {
@@ -92,10 +106,12 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 13px;
   font-weight: 600;
   padding: 8px 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
 }
 
@@ -132,7 +148,7 @@ button, input, select, textarea {
   border: 1px solid rgba(245, 176, 66, 0.28);
   border-radius: 20px;
   padding: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .hero-top {
@@ -182,15 +198,15 @@ button, input, select, textarea {
 .search-bar {
   display: flex;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .search-input {
   flex: 1;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 13px;
+  border-radius: 14px;
+  padding: 11px 14px;
   font-size: 14px;
   outline: none;
 }
@@ -201,9 +217,13 @@ button, input, select, textarea {
 
 .chip-row {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
   overflow-x: auto;
-  padding-bottom: 10px;
+  padding: 2px 0 6px;
+  margin-bottom: 14px;
+  min-height: 40px;
+  flex-shrink: 0;
   scrollbar-width: none;
 }
 
@@ -217,9 +237,11 @@ button, input, select, textarea {
   background: var(--surface);
   color: var(--muted);
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 1.2;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -233,7 +255,7 @@ button, input, select, textarea {
 .script-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .script-card {
